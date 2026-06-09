@@ -1,0 +1,24 @@
+kind: HTTPScaledObject
+apiVersion: http.keda.sh/v1alpha1
+metadata:
+  name: funny-brattain-452a2d38d9-scaler
+  namespace: apps-prod
+spec:
+  hosts:
+    - cc1fbde45ead-in-south-01.mayson.dev
+  pathPrefixes:
+    - /ap-southeast-2-backstractelb-f39daf-coll-3e73e96fde9842d3b6d7bdaa0fbcb9f4/ # e.g. /infallible-naveen-... funny-brattain-452a2d38d9/
+  scaleTargetRef:
+    name: funny-brattain-452a2d38d9-depl
+    kind: Deployment
+    apiVersion: apps/v1
+    service: funny-brattain-452a2d38d9-srv # e.g. coll-8a2a...-srv
+    port: 80
+  replicas:
+    min: 0
+    max: 10
+  scaledownPeriod: 604800 #inseconds
+  scalingMetric:
+    requestRate:
+      targetValue: 100
+      window: 1m
